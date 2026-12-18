@@ -1,5 +1,6 @@
 import numpy as np
 from .layers import Layer, Sequential, BatchNorm1d
+from .conv import BatchNorm2d
 from .losses import softmax_with_cross_entropy, l2_regularization
 
 
@@ -51,7 +52,7 @@ def check_layer(
 ) -> dict[str, tuple[float, float]]:
     """Gradient-check a single layer w.r.t. its input x and all its Params."""
     x = x.astype(np.float64, copy=True)
-    if isinstance(layer, BatchNorm1d):
+    if isinstance(layer, (BatchNorm1d, BatchNorm2d)):
         layer.track_running_stats = False
 
     # Analytic pass
@@ -73,7 +74,7 @@ def check_layer(
         dp_num = numerical_gradient_array(scalar_loss, p.value, h=h)
         results[p.name] = relative_error(param_grads_analytic[p.name], dp_num)
 
-    if isinstance(layer, BatchNorm1d):
+    if isinstance(layer, (BatchNorm1d, BatchNorm2d)):
         layer.track_running_stats = True
 
     for name, (rel_err, abs_err) in results.items():
@@ -93,7 +94,7 @@ def check_model(
     x = x.astype(np.float64, copy=True)
 
     # Freeze running stats during finite-difference perturbations
-    bn_layers = [l for l in model.layers if isinstance(l, BatchNorm1d)]
+    bn_layers = [l for l in model.layers if isinstance(l, (BatchNorm1d, BatchNorm2d))]
     for bn in bn_layers:
         bn.track_running_stats = False
 
@@ -182,6 +183,49 @@ def run_b1_gradchecks(seed: int = 3010) -> None:
         )
     print("\nAll B1 gradient checks PASSED!")
 
+def run_b2_gradchecks(seed: int = 3010) -> None:
+    from .conv import Conv2d, MaxPool2d, BatchNorm2d, Flatten
+    from .layers import ReLU, FullyConnected, Sequential
+
+    rng = np.random.default_rng(seed)
+
+    # 1. Conv2d across multiple kernel / stride / padding settings
+    for kh, s, p, shape in [
+        (3, 1, 1, (2, 3, 5, 5)),
+        (3, 2, 1, (2, 2, 6, 6)),
+        (4, 2, 0, (2, 2, 7, 7)),
+    ]:
+        x = rng.normal(size=shape)
+        conv = Conv2d(shape[1], 4, kernel_size=kh, stride=s, padding=p, rng=rng, dtype=np.float64)
+        res = check_layer(conv, x, rng)
+        print(f"Conv2d(k={kh}, s={s}, p={p}):", res)
+
+    # 2. MaxPool2d (both fast non-overlapping path and general overlapping path)
+    # Use spaced-out values so finite differences never swap the argmax element
+    for k, s, shape in [(2, 2, (2, 3, 6, 6)), (3, 2, (2, 2, 5, 5))]:
+        x_pool = rng.permutation(int(np.prod(shape))).reshape(shape).astype(np.float64) * 0.1
+        print(f"MaxPool2d(k={k}, s={s}):", check_layer(MaxPool2d(k, stride=s), x_pool, rng))
+
+    # 3. BatchNorm2d
+    x_bn = rng.normal(size=(3, 4, 4, 4))
+    print("BatchNorm2d (train):", check_layer(BatchNorm2d(4, dtype=np.float64), x_bn, rng))
+
+    # 4. End-to-end mini CNN (Conv -> BN2d -> ReLU -> MaxPool -> Flatten -> FC)
+    x_cnn = rng.normal(size=(3, 2, 6, 6))
+    y_cnn = rng.integers(0, 4, size=(3,))
+    mini_cnn = Sequential([
+        Conv2d(2, 3, kernel_size=3, stride=1, padding=1, rng=rng, dtype=np.float64),
+        BatchNorm2d(3, dtype=np.float64),
+        ReLU(),
+        MaxPool2d(2, stride=2),
+        Flatten(),
+        FullyConnected(3 * 3 * 3, 4, rng=rng, dtype=np.float64),
+    ])
+    rep = check_model(mini_cnn, x_cnn, y_cnn, reg_strength=1e-2)
+    print("\nMini CNN end-to-end gradient check:")
+    for name, stats in rep.items():
+        print(f"  {name:25s} | rel={stats['rel_err']:.2e} | max|g|={stats['max_abs_grad']:.2e}")
+    print("\nAll B2 gradient checks PASSED!")
 
 if __name__ == "__main__":
     run_b1_gradchecks()
