@@ -1,3 +1,8 @@
+timestamp,task,model_name,split_type,hyperparams,val_acc,test_acc,train_time_sec,notes
 2026-12-19T00:18:55,B1_split_comparison,B1_MLP_H100,random,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.984985,,50.31,best_epoch=32
 2026-12-19T00:19:47,B1_split_comparison,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,,51.05,best_epoch=32
 2026-12-19T00:19:48,B1.5_final,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,0.850911,51.05,best_epoch=32
+2026-12-20T12:40:43,B1_split_comparison,B1_MLP_H100,random,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.984985,,51.84,best_epoch=32
+2026-12-20T12:41:35,B1_split_comparison,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,,50.44,best_epoch=32
+2026-12-20T12:41:35,B1.5_final,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,0.850911,50.44,best_epoch=32
+2026-12-20T12:58:17,B2.3_numpy_cnn,NumPy_CNN_16_32_64_FC128,track,"{'lr': 0.002, 'bs': 128, 'reg': 0.0001, 'epochs': 20, 'aug': 'shift+jitter+cutout+noise'}",0.930492,0.941093,904.09,"best_epoch=20, mean_ep_sec=45.2"

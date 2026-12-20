@@ -20,7 +20,7 @@ def log_experiment(
     log_path: Path = LOG_PATH,
 ) -> None:
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    file_exists = log_path.exists()
+    file_exists = log_path.exists() and log_path.stat().st_size > 0
     with open(log_path, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
         if not file_exists:
