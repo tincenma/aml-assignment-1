@@ -6,3 +6,16 @@ timestamp,task,model_name,split_type,hyperparams,val_acc,test_acc,train_time_sec
 2026-12-20T12:41:35,B1_split_comparison,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,,50.44,best_epoch=32
 2026-12-20T12:41:35,B1.5_final,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,0.850911,50.44,best_epoch=32
 2026-12-20T12:58:17,B2.3_numpy_cnn,NumPy_CNN_16_32_64_FC128,track,"{'lr': 0.002, 'bs': 128, 'reg': 0.0001, 'epochs': 20, 'aug': 'shift+jitter+cutout+noise'}",0.930492,0.941093,904.09,"best_epoch=20, mean_ep_sec=45.2"
+2026-12-21T13:02:53,B1_split_comparison,B1_MLP_H100,random,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.984985,,50.36,best_epoch=32
+2026-12-21T13:03:44,B1_split_comparison,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,,50.21,best_epoch=32
+2026-12-21T13:03:44,B1.5_final,B1_MLP_H100,track,"{'lr': 0.002, 'bs': 128, 'dropout': 0.15, 'reg': 0.0001, 'epochs': 35, 'per_img_norm': True}",0.842424,0.850911,50.21,best_epoch=32
+2026-12-21T13:17:39,B2.3_numpy_cnn,NumPy_CNN_16_32_64_FC128,track,"{'lr': 0.002, 'bs': 128, 'reg': 0.0001, 'epochs': 20, 'aug': 'shift+jitter+cutout+noise'}",0.930492,0.941093,824.27,"best_epoch=20, mean_ep_sec=41.2"
+2026-12-21T13:25:05,B3.2_pytorch_exp,Exp1_BaselineCNN,track,"{'strong_aug': False, 'epochs': 25, 'lr': 0.002, 'ls': 0.0, 'base_c': 64, 'seed': 3010}",0.957386,,440.9,"3-block CNN + basic aug, ls=0.0"
+2026-12-21T13:39:19,B3.2_pytorch_exp,Exp2_SEResNet,track,"{'strong_aug': False, 'epochs': 35, 'lr': 0.002, 'ls': 0.0, 'base_c': 64, 'seed': 3010}",0.986742,,854.04,"32x32 SE-ResNet (c=64, no STN) + basic aug"
+2026-12-21T14:13:21,B3.2_pytorch_exp,Exp3_SEResNet_StrongAug,track,"{'strong_aug': True, 'epochs': 45, 'lr': 0.002, 'ls': 0.05, 'base_c': 64, 'seed': 3010}",0.993371,,2042.01,+ perspective/shear/jitter/erasing + label_smoothing=0.05
+2026-12-21T14:50:04,B3.2_pytorch_exp,Exp4_STN_SEResNet_s0,track,"{'strong_aug': True, 'epochs': 50, 'lr': 0.002, 'ls': 0.05, 'base_c': 64, 'seed': 3010}",0.997538,,2202.59,+ Spatial Transformer front-end (seed=3010)
+2026-12-21T15:27:08,B3.2_pytorch_exp,Exp5_STN_SEResNet_s1,track,"{'strong_aug': True, 'epochs': 50, 'lr': 0.002, 'ls': 0.05, 'base_c': 64, 'seed': 3011}",0.994508,,2224.4,Committee member 2 (seed=3011)
+2026-12-21T16:03:57,B3.2_pytorch_exp,Exp5_STN_SEResNet_s2,track,"{'strong_aug': True, 'epochs': 50, 'lr': 0.002, 'ls': 0.05, 'base_c': 64, 'seed': 3012}",0.995265,,2208.46,Committee member 3 (seed=3012)
+2026-12-21T16:04:18,B3.2_pytorch_exp,Exp5_Committee_3x_TTA,track,"{'members': 3, 'tta': '5-shift', 'base_c': 64}",0.997538,,6635.45,3-seed STN+SE-ResNet committee + TTA
+2026-12-21T16:05:08,B3.2_final,Exp5_Committee_3x_TTA,track,"{'members': 3, 'tta': '5-shift', 'base_c': 64, 'epochs': 50}",0.997538,0.995804,6635.45,Final B3.2 held-out test evaluation
+2026-12-21T16:43:01,B3.3_imbalance,Exp4_STN_SEResNet_ClassWeighted,track,"{'power': 0.5, 'epochs': 50, 'lr': 0.002, 'ls': 0.05, 'base_c': 64}",0.992992,0.988915,2230.64,Controlled class-weighted comparison vs Exp4_STN_SEResNet_s0
