@@ -9,8 +9,8 @@
 | Task | Model / Description | Split | Val Acc | Test Acc | Target |
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | **B1.5** | From-scratch NumPy MLP (`FC(100)→BN→ReLU→Drop→FC(100)→BN→ReLU→FC(43)`) | Track | `84.24%` | **`85.09%`** | `≥ 82.00%` |
-| **B2.3** | Vectorized `im2col` NumPy CNN (`16→32→64→FC(128)→FC(43)`, `41.2s/ep` CPU) | Track | `93.05%` | **`94.11%`** | `≥ 90.00%` |
-| **B3.2** | From-scratch PyTorch `3× STN + SE-ResNet` committee + 5-shift TTA | Track | `99.75%` | **`99.58%`** | `≥ 98.85%` |
+| **B2.3** | Vectorized `im2col` NumPy CNN (`16→32→64→FC(128)→FC(43)`, `40.2s/ep` CPU) | Track | `93.05%` | **`94.11%`** | `≥ 90.00%` |
+| **B3.2** | From-scratch PyTorch `3× STN + SE-ResNet` committee + 5-shift TTA | Track | `99.81%` | **`99.59%`** | `≥ 98.85%` |
 | **B4** | ReLU MLPs (`1×8`, `1×32`, `1×128`, `2×16`) on `make_moons` + exact affine check | Stratified 80/20 | `97.50%` | — | `max \|diff\| = 9.77e-15` |
 
 ## Repository Structure
