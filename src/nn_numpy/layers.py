@@ -67,11 +67,11 @@ class ReLU(Layer):
 
     def forward(self, x: np.ndarray) -> np.ndarray:
         self._mask = x > 0
-        return np.where(self._mask, x, 0.0)
+        return np.where(self._mask, x, x.dtype.type(0.0))
 
     def backward(self, d_out: np.ndarray) -> np.ndarray:
         assert self._mask is not None
-        return np.where(self._mask, d_out, 0.0)
+        return np.where(self._mask, d_out, d_out.dtype.type(0.0))
 
 
 class Dropout(Layer):

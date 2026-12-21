@@ -42,7 +42,7 @@ def imbalance_report(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Compare unweighted vs class-weighted models on overall, balanced, 5 rarest, and 5 weakest recalls."""
     train_counts = np.bincount(y_train, minlength=num_classes)
-    rarest5 = np.argsort(train_counts)[:5]
+    rarest5 = np.argsort(train_counts, kind="stable")[:5]
 
     rec_plain = recall_score(y_true, preds_plain, labels=np.arange(num_classes), average=None, zero_division=0)
     rec_weighted = recall_score(y_true, preds_weighted, labels=np.arange(num_classes), average=None, zero_division=0)
