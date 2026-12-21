@@ -19,3 +19,7 @@ timestamp,task,model_name,split_type,hyperparams,val_acc,test_acc,train_time_sec
 2026-12-21T16:04:18,B3.2_pytorch_exp,Exp5_Committee_3x_TTA,track,"{'members': 3, 'tta': '5-shift', 'base_c': 64}",0.997538,,6635.45,3-seed STN+SE-ResNet committee + TTA
 2026-12-21T16:05:08,B3.2_final,Exp5_Committee_3x_TTA,track,"{'members': 3, 'tta': '5-shift', 'base_c': 64, 'epochs': 50}",0.997538,0.995804,6635.45,Final B3.2 held-out test evaluation
 2026-12-21T16:43:01,B3.3_imbalance,Exp4_STN_SEResNet_ClassWeighted,track,"{'power': 0.5, 'epochs': 50, 'lr': 0.002, 'ls': 0.05, 'base_c': 64}",0.992992,0.988915,2230.64,Controlled class-weighted comparison vs Exp4_STN_SEResNet_s0
+2026-12-21T17:34:39,B4_relu_geometry,ReLU_MLP_1x8,stratified_80_20,"{'widths': [8], 'epochs': 200, 'lr': 0.01, 'bs': 64, 'seed': 3010}",0.975,,1.75,"regions_ep0_1_5_20_200=[30, 31, 31, 32, 31]"
+2026-12-21T17:34:41,B4_relu_geometry,ReLU_MLP_1x32,stratified_80_20,"{'widths': [32], 'epochs': 200, 'lr': 0.01, 'bs': 64, 'seed': 3010}",0.975,,1.76,"regions_ep0_1_5_20_200=[348, 340, 366, 337, 285]"
+2026-12-21T17:34:43,B4_relu_geometry,ReLU_MLP_1x128,stratified_80_20,"{'widths': [128], 'epochs': 200, 'lr': 0.01, 'bs': 64, 'seed': 3010}",0.975,,2.19,"regions_ep0_1_5_20_200=[3951, 4045, 3833, 3661, 4226]"
+2026-12-21T17:34:45,B4_relu_geometry,ReLU_MLP_16x16,stratified_80_20,"{'widths': [16, 16], 'epochs': 200, 'lr': 0.01, 'bs': 64, 'seed': 3010}",0.975,,2.15,"regions_ep0_1_5_20_200=[364, 322, 286, 339, 453]"
